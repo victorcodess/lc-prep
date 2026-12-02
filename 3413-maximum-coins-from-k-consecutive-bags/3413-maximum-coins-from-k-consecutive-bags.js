@@ -3,104 +3,86 @@
  * @param {number} k
  * @return {number}
  */
-// var maximumCoins = function(coins, k) {
-//     let min = Infinity;
-//     let max = -Infinity;
-    
-//     const map = new Map();
+// var maximumCoins = function(coins, k) { // Time: O(n * n), Space: O(1)
+//     let maxC = 0;
+//     coins.sort((a, b) => a[0] - b[0]);
 
-//     for (let [a, b, c] of coins) {
-//         min = Math.min(min, a, b);
-//         max = Math.max(max, a, b);
-//     }
+//     function sumCoins(s, e) {
+//         let total = 0;
 
-//     const arr = [];
+//         for (let [l, r, c] of coins) {
+//             if (e < l) break;
+//             if (r < s) continue;
 
-//     for (let i = min; i <= max; i++) {
-//         map.set(i, 0);
-//     }
+//             const start = Math.max(l, s);
+//             const end = Math.min(r, e);
 
-//     for (let [a, b, c] of coins) {
-//         for (let j = a; j <= b; j++) {
-//             map.set(j, c);
-//         }
-//     }
-
-//     for (let [num, coin] of map) {
-//         arr.push([num, coin]);
-//     }
-
-//     arr.sort((a, b) => a[0] - b[0]);
- 
-//     let l = 0;
-//     let r = 0;
-//     let sum = 0;
-//     let maxC = -Infinity;
-
-//     while (r < arr.length) { 
-//         sum += arr[r][1];
-
-//         if (r >= k) {
-//             sum -= arr[l][1];
-//             l++;
+//             total += (end - start + 1) * c;
 //         }
 
-//         maxC = Math.max(maxC, sum);
+//         return total;
+//     }
 
-//         r++;
+//     for (let i = 0; i < coins.length; i++) {
+//         const [l, r, c] = coins[i];
+
+//         let starts = [l, r - k + 1]; 
+//         let ends = [l + k - 1, r];
+
+//         maxC = Math.max(sumCoins(starts[0], ends[0]), sumCoins(starts[1], ends[1]), maxC);
 //     }
 
 //     return maxC;
 // };
 
-var maximumCoins = function(coins, k) { // Time: O(nlog(n)), Space: O(n)
+var maximumCoins = function(coins, k) { // Time: O(nlog(n)), Space: O(1)
     coins.sort((a, b) => a[0] - b[0]);
-
+    let maxC = 0;
     const n = coins.length;
-    const prefix = new Array(n + 1).fill(0);
 
-    for (let i = 0; i < n; i++) {
-        const [l, r, c] = coins[i];
-        const sum = (r - l + 1) * c;
-        prefix[i + 1] = prefix[i] + sum;
+    let sum = 0;
+    let j = 0;
+
+    function value([l, r, c]) {
+        return (r - l + 1) * c;
     }
 
-    function getCoins(x) {
-        let left = 0;
-        let right = n - 1;
+    // ending at r from front
+    for (let i = 0; i < coins.length; i++) {
+        sum += value(coins[i]);
 
-        while (left < right) {
-            const mid = Math.floor((left + right + 1) / 2);
+        const start = coins[i][1] - k + 1;
 
-            if (coins[mid][0] <= x) {
-                left = mid;
-            } else {
-                right = mid - 1;
-            }
+        while (coins[j][1] < start) {
+            sum -= value(coins[j]);
+            j++;
         }
+        
+        const [l, r, c] = coins[j];
+        const excess = Math.max(0, start - l) * c;
 
-        let i = right;
-
-        if (i < 0) return 0;
-
-        const [l, r, c] = coins[i];
-        let contained = Math.max(0, Math.min(x, r) - l + 1);
-
-        return prefix[i] + contained * c;
+        maxC = Math.max(maxC, sum - excess);
     }
 
-    let maxSum = 0;
+    sum = 0;
+    j = n - 1;
 
-    for (let [l, r, c] of coins) {
-        const starts = [l, r - k + 1];
+    // starting at l from back
+    for (let i = n - 1; i >= 0; i--) {
+        sum += value(coins[i]);
 
-        for (let start of starts) {
-            const end = start + k - 1;
+        let end = coins[i][0] + k - 1;
 
-            const total = getCoins(end) - getCoins(start - 1);
-            maxSum = Math.max(maxSum, total);
+        while (coins[j][0] > end) {
+            sum -= value(coins[j]);
+            j--;
         }
+        
+        const [l, r, c] = coins[j];
+        let excess = Math.max(0, r - end) * c;
+        
+        maxC = Math.max(maxC, sum - excess);
     }
 
-    return maxSum;
+    return maxC;
 };
