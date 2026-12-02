@@ -2,50 +2,50 @@
  * @param {number[][]} grid
  * @return {number}
  */
-var orangesRotting = function(grid) { // Time: O(n), Space: O(n)
+var orangesRotting = function(grid) { // Time: O(n * m), Space: O(n * m)
     const N = grid.length;
     const M = grid[0].length;
-    const q = [];
-    let head = 0;
+    const queue = [];
     let good = 0;
 
     for (let r = 0; r < N; r++) {
         for (let c = 0; c < M; c++) {
             if (grid[r][c] === 2) {
-                q.push([r, c, 0]);
+                queue.push([r, c, 0]);
             }
+
             if (grid[r][c] === 1) {
                 good++;
             }
         }
     }
 
-    let minT = 0;
-    const visited = new Set();
+    let head = 0;
+    let maxT = 0;
+    const dirs = [
+        [0, 1],
+        [0, -1],
+        [1, 0],
+        [-1, 0],
+    ];
 
-    while (head < q.length) {
-        const [r, c, time] = q[head++];
+    while (head < queue.length) {
+        const [r, c, t] = queue[head++];
 
-        minT = Math.max(minT, time);
+        maxT = Math.max(maxT, t);
 
-        const deltas = [
-            [0, 1], 
-            [0, -1], 
-            [1, 0], 
-            [-1, 0], 
-        ]
-
-        for (let [dr, dc] of deltas) {
+        for (let [dr, dc] of dirs) {
             const nr = r + dr;
             const nc = c + dc;
-            const key = nr + "," + nc;
 
-            if ((nr >= 0 && nr < N && nc >= 0 && nc < M) && grid[nr][nc] === 1 && !visited.has(key))  {
-                visited.add(key);
-                q.push([nr, nc, time + 1]);
-            }
+            if (nr < 0 || nr >= N || nc < 0 || nc >= M) continue;
+            if (grid[nr][nc] !== 1) continue;
+
+            queue.push([nr, nc, t + 1]);
+            good--;
+            grid[nr][nc] = 2;
         }
     }
-    
-    return visited.size === good ? minT : -1;
+
+    return good === 0 ? maxT : -1;
 };
