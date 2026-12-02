@@ -2,22 +2,20 @@
  * @param {number[][]} intervals
  * @return {number[][]}
  */
-var merge = function(intervals) { // Time: O(nlogn), Space: O(n)
+var merge = function(intervals) { // Time: O(nlog(n)), Space: O(n)
     intervals.sort((a, b) => a[0] - b[0]);
-    const stack = [intervals[0]];
-    let i = 1;
+    const stack = [];
 
-    while (i < intervals.length) {
-        const [prevS, prevE] = stack[stack.length - 1];
-        const [currS, currE] = intervals[i];
-
-        if (currS <= prevE) {
-            stack[stack.length - 1][1] = Math.max(prevE, currE);
+    for (let [s, e] of intervals) {
+        if (!stack.length) {
+            stack.push([s, e]);
         } else {
-            stack.push(intervals[i]);
+            if (stack[stack.length - 1][1] >= s) {
+                stack[stack.length - 1][1] = Math.max(stack[stack.length - 1][1], e);
+            } else {
+                stack.push([s, e]);
+            }
         }
-
-        i++;
     }
 
     return stack;
