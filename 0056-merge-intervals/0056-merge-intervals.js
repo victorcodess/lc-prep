@@ -7,11 +7,13 @@ var merge = function(intervals) { // Time: O(nlog(n)), Space: O(n)
     const stack = [];
 
     for (let [s, e] of intervals) {
-        if (!stack.length) {
+        const n = stack.length;
+
+        if (n === 0) {
             stack.push([s, e]);
         } else {
-            if (stack[stack.length - 1][1] >= s) {
-                stack[stack.length - 1][1] = Math.max(stack[stack.length - 1][1], e);
+            if (stack[n - 1][1] >= s) {
+                stack[n - 1][1] = Math.max(stack[n - 1][1], e);
             } else {
                 stack.push([s, e]);
             }
