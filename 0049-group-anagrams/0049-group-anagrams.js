@@ -2,23 +2,29 @@
  * @param {string[]} strs
  * @return {string[][]}
  */
-var groupAnagrams = function(strs) { // Time: O(n), Space: O(n)
-    const grps = new Map();
+var groupAnagrams = function(strs) { // Time: O(n * l), Space: O(n)
+    const groups = new Map();
 
-    for (let str of strs) {
+    for (let s of strs) {
         const arr = new Array(26).fill(0);
 
-        for (let ch of str) {
-            const idx = ch.charCodeAt(0) - "a".charCodeAt(0);
-            arr[idx] += 1;
+        for (let ch of s) {
+            const code = ch.charCodeAt(0) - "a".charCodeAt(0);
+            arr[code] += 1;
         }
 
         const key = arr.join(",");
-        if (!grps.has(key)) grps.set(key, []);
+        if (!groups.has(key)) {
+            groups.set(key, []);
+        }
 
-        grps.get(key).push(str);
+        groups.get(key).push(s);
     }
 
-    return [...grps.values()];
-    
+    const res = [];
+    for (let [key, grp] of groups) {
+        res.push(grp);
+    }
+
+    return res;
 };
