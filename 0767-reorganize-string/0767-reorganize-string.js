@@ -2,38 +2,39 @@
  * @param {string} s
  * @return {string}
  */
-var reorganizeString = function(s) { // Time: O(nlog(n)), Space: O(n)
+var reorganizeString = function(s) { // Time: O(nlog(k)), Space: O(k)
     const res = [];
     const maxHeap = new MaxPriorityQueue((ch) => ch[1]);
     const map = new Map();
 
     for (let ch of s) {
         map.set(ch, (map.get(ch) || 0) + 1);
+
+        if (map.get(ch) > Math.floor((s.length + 1) / 2)) return "";
     }
 
     for (let [ch, fr] of map) {
         maxHeap.enqueue([ch, fr]);
     }
 
-    let temp = [];
 
     while (!maxHeap.isEmpty()) {
-        const [topCh, topFr] = maxHeap.dequeue();
-        console.log(topCh, res, temp)
+        const [ch1, fr1] = maxHeap.dequeue();
 
-        if (res.length && topCh === res[res.length - 1]) return "";
+        if (res.length && ch1 === res[res.length - 1]) {
+            const [ch2, fr2] = maxHeap.dequeue();
 
-        res.push(topCh);
+            res.push(ch2);
 
-        if (temp.length) {
-            maxHeap.enqueue(temp);
-            temp = [];
+            if (fr2 - 1 > 0) maxHeap.enqueue([ch2, fr2 - 1]);
+            maxHeap.enqueue([ch1, fr1]);
+        } else {
+            res.push(ch1);
+
+            if (fr1 - 1 > 0) maxHeap.enqueue([ch1, fr1 - 1]);
         }
 
-        if (topFr - 1 > 0) {
-            temp = [topCh, topFr - 1];
-        }
     }
 
-    return temp.length ? "" : res.join("");
+    return res.join("");
 };
