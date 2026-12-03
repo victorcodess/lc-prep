@@ -4,28 +4,21 @@
  * @return {number}
  */
 var longestOnes = function(nums, k) { // Time: O(n), Space: O(1)
-    let i = 0;
-    let j = 0;
-
+    let l = 0;
     let maxO = 0;
-    let zs = 0;
+    let zeros = 0;
 
-    while (i < nums.length) {
-        if (nums[i] === 0) {
-            zs++;
+    for (let r = 0; r < nums.length; r++) {
+        if (nums[r] === 0) zeros++
+        
+        while (zeros > k) {
+            if (nums[l] === 0) zeros--;
+            l++;
+        }
 
-            while (zs > k) {
-                if (nums[j] === 0) zs--;
-                j++;
-            }
-        } 
-
-        const len = i - j + 1;
-        if (len > maxO) maxO = len;
-
-        i++;
+        const len = r - l + 1;
+        maxO = Math.max(maxO, len);
     }
-
 
     return maxO;
 };
