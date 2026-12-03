@@ -13,7 +13,7 @@
  */
 var lowestCommonAncestor = function(root, p, q) { // Time: O(n), Space: O(h)
     function dfs(root) {
-        if (root === null) return;
+        if (root === null) return null;
         if (root === p || root === q) return root;
 
         const left = dfs(root.left);
