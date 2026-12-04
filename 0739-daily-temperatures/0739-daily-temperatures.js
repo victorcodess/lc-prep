@@ -4,16 +4,22 @@
  */
 var dailyTemperatures = function(temperatures) { // Time: O(n), Space: O(n)
     const n = temperatures.length;
-    const res = new Array(n).fill(0);
     const stack = [];
+    const res = new Array(n).fill(0);
 
     for (let i = 0; i < n; i++) {
-        while (stack.length > 0 && temperatures[stack[stack.length - 1]] < temperatures[i]) {
-            const prev = stack.pop();
-            res[prev] = i - prev;
-        }
+        const curr = temperatures[i];
 
-        stack.push(i);
+        if (!stack.length) {
+            stack.push([curr, i]);
+        } else {
+            while (stack.length && curr > stack[stack.length - 1][0]) {
+                const [prev, pIdx] = stack.pop();
+                res[pIdx] = i - pIdx;
+            }
+
+            stack.push([curr, i]);
+        }
     }
 
     return res;
