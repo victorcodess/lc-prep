@@ -29,13 +29,22 @@ TimeMap.prototype.get = function(key, timestamp) {
 
     if (!stamps || !stamps.length) return "";
 
-    for (let i = stamps.length - 1; i >= 0; i--) {
-        const item = stamps[i];
+    let l = 0;
+    let r = stamps.length - 1;
+    let ans = -1;
 
-        if (item[1] <= timestamp) return item[0];
+    while (l <= r) {
+        const mid = Math.floor((l + r) / 2);
+
+        if (stamps[mid][1] <= timestamp) {
+            ans = mid;
+            l = mid + 1;
+        } else {
+            r = mid - 1;
+        }
     }
 
-    return "";
+    return ans >= 0 ? stamps[ans][0] : "";
 };
 
 /** 
