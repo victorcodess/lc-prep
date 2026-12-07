@@ -109,6 +109,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0063-unique-paths-ii](https://github.com/victorcodess/lc-prep/tree/main/0063-unique-paths-ii/) | Medium |
 | [0064-minimum-path-sum](https://github.com/victorcodess/lc-prep/tree/main/0064-minimum-path-sum/) | Medium |
 | [0070-climbing-stairs](https://github.com/victorcodess/lc-prep/tree/main/0070-climbing-stairs/) | Easy |
+| [0072-edit-distance](https://github.com/victorcodess/lc-prep/tree/main/0072-edit-distance/) | Medium |
 | [0097-interleaving-string](https://github.com/victorcodess/lc-prep/tree/main/0097-interleaving-string/) | Medium |
 | [0115-distinct-subsequences](https://github.com/victorcodess/lc-prep/tree/main/0115-distinct-subsequences/) | Hard |
 | [0118-pascals-triangle](https://github.com/victorcodess/lc-prep/tree/main/0118-pascals-triangle/) | Easy |
@@ -247,6 +248,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0028-find-the-index-of-the-first-occurrence-in-a-string](https://github.com/victorcodess/lc-prep/tree/main/0028-find-the-index-of-the-first-occurrence-in-a-string/) | Easy |
 | [0038-count-and-say](https://github.com/victorcodess/lc-prep/tree/main/0038-count-and-say/) | Medium |
 | [0049-group-anagrams](https://github.com/victorcodess/lc-prep/tree/main/0049-group-anagrams/) | Medium |
+| [0072-edit-distance](https://github.com/victorcodess/lc-prep/tree/main/0072-edit-distance/) | Medium |
 | [0079-word-search](https://github.com/victorcodess/lc-prep/tree/main/0079-word-search/) | Medium |
 | [0097-interleaving-string](https://github.com/victorcodess/lc-prep/tree/main/0097-interleaving-string/) | Medium |
 | [0115-distinct-subsequences](https://github.com/victorcodess/lc-prep/tree/main/0115-distinct-subsequences/) | Hard |
