@@ -2,7 +2,7 @@
  * @param {number[]} nums
  * @return {void} Do not return anything, modify nums in-place instead.
  */
-var nextPermutation = function(nums) {
+var nextPermutation = function(nums) { // Time: O(n), Space: O(1)
     // find pivot (first decresing index) else set to -1
     let pivot = -1;
 
