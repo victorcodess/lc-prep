@@ -10,44 +10,41 @@
  * @return {void} Do not return anything, modify head in-place instead.
  */
 var reorderList = function(head) { // Time: O(n), Space: O(1)
-    // find end of first and start of second halves
-    let slow = head;
-    let fast = head;
-    let end = null;
+    const dummy = new ListNode(null, head)
 
-    while (fast !== null) {
-        end = slow;
+    // find center
+    let slow = dummy;
+    let fast = dummy;
+
+    while (fast && fast.next) {
         slow = slow.next;
-        fast = fast.next;
-        if (fast) fast = fast.next;
+        fast = fast.next.next;
     }
 
-    // disconnect first and reverse second half
-    end.next = null;
-
+    // reverse second half
     let prev = null;
-    curr = slow;
+    let curr = slow.next;
+    slow.next = null;
 
     while (curr) {
-        nxt = curr.next;
+        let next = curr.next;
         curr.next = prev;
-
         prev = curr;
-        curr = nxt;
+        curr = next;
     }
 
-    // merge first and second halves
-    let first = head;
-    let second = prev;
+    let left = head;
+    let right = prev;
 
-    while (first && second) {
-        const nxtF = first.next;
-        const nxtS = second.next;
+    // merge both halves
+    while (left && right) {
+        let nextL = left.next;
+        let nextR = right.next;
 
-        first.next = second;
-        second.next = nxtF;
+        left.next = right;
+        right.next = nextL;
 
-        first = nxtF;
-        second = nxtS;
+        left = nextL;
+        right = nextR;
     }
 };
