@@ -2,32 +2,34 @@
  * @param {number[]} nums
  * @return {void} Do not return anything, modify nums in-place instead.
  */
-var nextPermutation = function(nums) { // Time: O(n), Space: O(1)
-    // find pivot
-    let i = nums.length - 2;
+var nextPermutation = function(nums) {
+    // find pivot (first decresing index) else set to -1
+    let pivot = -1;
 
-    while (i >= 0 && nums[i] >= nums[i + 1]) {
-        i--;
-    }
-
-    // find smallest num greater than pivot
-    let j = nums.length - 1;
-
-    if (i >= 0) {
-        while (j >= 0 && nums[j] <= nums[i]) {
-            j--;
+    for (let i = nums.length - 2; i >= 0; i--) {
+        if (nums[i] < nums[i + 1]) {
+            pivot = i;
+            break;
         }
-
-        [nums[i], nums[j]] = [nums[j], nums[i]];
     }
 
-    // reverse nums after pivot
-    let left = i + 1;
-    let right = nums.length - 1;
+    // if pivot exists, swap value with frist index greter than pivot
+    if (pivot >= 0) {
+        for (let j = nums.length - 1; j >= 0; j--) {
+            if (nums[j] > nums[pivot]) {
+                [nums[pivot], nums[j]] = [nums[j], nums[pivot]];
+                break;
+            }
+        }
+    }
 
-    while (left < right) {
-        [nums[left], nums[right]] = [nums[right], nums[left]];
-        left++;
-        right--;
+    // reverse all values after pivot till end
+    let l = pivot + 1;
+    let r = nums.length - 1;
+
+    while (l < r) {
+        [nums[l], nums[r]] = [nums[r], nums[l]];
+        l++;
+        r--;
     }
 };
