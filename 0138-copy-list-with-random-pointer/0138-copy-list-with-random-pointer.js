@@ -15,20 +15,18 @@ var copyRandomList = function(head) { // Time: O(n), Space: O(n)
     const oldToCopy = new Map();
     oldToCopy.set(null, null);
 
-    let old = head;
-    while (old) {
-        oldToCopy.set(old, new _Node(old.val));
-        old = old.next;
+    let curr = head;
+    while (curr) {
+        oldToCopy.set(curr, new _Node(curr.val));
+        curr = curr.next;
     }
 
-    old = head;
-
-    while (old) {
-        const copy = oldToCopy.get(old);
-        copy.next = oldToCopy.get(old.next);
-        copy.random = oldToCopy.get(old.random);
-
-        old = old.next;
+    curr = head;
+    while (curr) {
+        const copy = oldToCopy.get(curr);
+        copy.next = oldToCopy.get(curr.next);
+        copy.random = oldToCopy.get(curr.random);
+        curr = curr.next;
     }
 
     return oldToCopy.get(head);
