@@ -2,110 +2,81 @@
  * @param {string[][]} accounts
  * @return {string[][]}
  */
-// var accountsMerge = function(accounts) { // Time: O(E^2) worst case, Space: O(E)
-//     const emailToPerson = new Map();
-//     const personToEmails = new Map();
+// var accountsMerge = function(accounts) {
+//     const emailToId = new Map();
+//     const emailToName = new Map();
+//     const emails = [];
 
-//     for (let i = 0; i < accounts.length; i++) {
-//         const acc = accounts[i];
-//         let name = acc[0] + "," + i;
+//     for (const acc of accounts) {
+//         const name = acc[0];
 
-//         personToEmails.set(name, new Set());
+//         for (let i = 1; i < acc.length; i++) {
+//             const email = acc[i];
 
-//         for (let j = 1; j < acc.length; j++) {
-//             const mail = acc[j];
-
-//             if (emailToPerson.has(mail)) {
-//                 const originalName = emailToPerson.get(mail);
-//                 const currMails = personToEmails.get(name);
-
-//                 if (originalName === name) continue;  // already in this group
-
-//                 // Merge the current account's emails into the existing group.
-//                 const originalMails = personToEmails.get(originalName);
-
-//                 for (const email of currMails) {
-//                     originalMails.add(email);
-//                     emailToPerson.set(email, originalName);
-//                 }
-
-//                 personToEmails.delete(name);
-
-//                 name = originalName;
-//             } else {
-//                 emailToPerson.set(mail, name);
-//                 personToEmails.get(name).add(mail);
+//             if (!emailToId.has(email)) {
+//                 emailToId.set(email, emails.length);
+//                 emails.push(email);
+//                 emailToName.set(email, name);
 //             }
 //         }
 //     }
 
-//     const res = [];
+//     const parent = Array.from({ length: emails.length}, (_, i) => i);
 
-//     for (const [person, mails] of personToEmails) {
-//         const emails = [...mails].sort();
-//         const name = person.split(",")[0];
+//     for (const acc of accounts) {
+//         const firstId = emailToId.get(account[1]);
 
-//         res.push([name, ...emails]);
+//         for ()
 //     }
-
-//     return res;
+    
 // };
+var accountsMerge = function(accounts) { // Time: O(Elog(E)), Space: O(E)
+    const emailToName = new Map();
+    const graph = new Map();
 
-var accountsMerge = function(accounts) { // Time: O(Elog(E)) worst case, Space: O(E)
-    const parents = new Map();
-    const emailToPerson = new Map();
+    for (let account of accounts) {
+        const name = account[0];
+        const firstMail = account[1];
 
-    function find(mail) {
-        if (!parents.has(mail)) parents.set(mail, mail);
+        for (let i = 1; i < account.length; i++) {
+            const mail = account[i];
+            emailToName.set(mail, name);
 
-        if (parents.get(mail) !== mail) {
-            parents.set(mail, find(parents.get(mail)));
+            if (!graph.has(mail)) graph.set(mail, []);
+
+            if (i > 1) {
+                graph.get(mail).push(firstMail);
+                graph.get(firstMail).push(mail);
+            }
         }
-
-        return parents.get(mail);
-    }
-
-    function union(a, b) {
-        const rootA = find(a);
-        const rootB = find(b);
-
-        if (rootA !== rootB) {
-            parents.set(rootA, rootB);
-        }
-    }
-
-    for (let i = 0; i < accounts.length; i++) {
-        const acc = accounts[i];
-        const firstEmail = acc[1];
-        const person = acc[0];
-
-        for (let j = 1; j < acc.length; j++) {
-            const email = acc[j];
-
-            emailToPerson.set(email, person);
-
-            union(firstEmail, email);
-        }
-    }
-
-    const groups = new Map();
-
-    for (let mail of emailToPerson.keys()) {
-        const root = find(mail);
-
-        if (!groups.has(root)) groups.set(root, []);
-        groups.get(root).push(mail);
     }
 
     const res = [];
+    const visited = new Set();
 
-    for (let root of groups.keys()) {
-        const mails = groups.get(root);
-        mails.sort();
+    for (let start of graph.keys()) {
+        const stack = [start];
+        const name = emailToName.get(start);
+        const component = [];
 
-        const name = emailToPerson.get(root);
+        if (visited.has(start)) continue;
+        visited.add(start);
 
-        res.push([name, ...mails]);
+        while (stack.length) {
+            const curr = stack.pop();
+
+            component.push(curr);
+
+            for (let next of graph.get(curr)) {
+                if (!visited.has(next)) {
+                    visited.add(next);
+                    stack.push(next);
+                }
+            }
+        }
+
+        component.sort();
+        res.push([name, ...component]);
     }
 
     return res;
