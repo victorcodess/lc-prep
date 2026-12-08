@@ -322,6 +322,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0207-course-schedule](https://github.com/victorcodess/lc-prep/tree/main/0207-course-schedule/) | Medium |
 | [0210-course-schedule-ii](https://github.com/victorcodess/lc-prep/tree/main/0210-course-schedule-ii/) | Medium |
 | [0279-perfect-squares](https://github.com/victorcodess/lc-prep/tree/main/0279-perfect-squares/) | Medium |
+| [0323-number-of-connected-components-in-an-undirected-graph](https://github.com/victorcodess/lc-prep/tree/main/0323-number-of-connected-components-in-an-undirected-graph/) | Medium |
 | [0655-print-binary-tree](https://github.com/victorcodess/lc-prep/tree/main/0655-print-binary-tree/) | Medium |
 | [0721-accounts-merge](https://github.com/victorcodess/lc-prep/tree/main/0721-accounts-merge/) | Medium |
 | [0994-rotting-oranges](https://github.com/victorcodess/lc-prep/tree/main/0994-rotting-oranges/) | Medium |
@@ -392,6 +393,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0207-course-schedule](https://github.com/victorcodess/lc-prep/tree/main/0207-course-schedule/) | Medium |
 | [0210-course-schedule-ii](https://github.com/victorcodess/lc-prep/tree/main/0210-course-schedule-ii/) | Medium |
 | [0236-lowest-common-ancestor-of-a-binary-tree](https://github.com/victorcodess/lc-prep/tree/main/0236-lowest-common-ancestor-of-a-binary-tree/) | Medium |
+| [0323-number-of-connected-components-in-an-undirected-graph](https://github.com/victorcodess/lc-prep/tree/main/0323-number-of-connected-components-in-an-undirected-graph/) | Medium |
 | [0419-battleships-in-a-board](https://github.com/victorcodess/lc-prep/tree/main/0419-battleships-in-a-board/) | Medium |
 | [0655-print-binary-tree](https://github.com/victorcodess/lc-prep/tree/main/0655-print-binary-tree/) | Medium |
 | [0721-accounts-merge](https://github.com/victorcodess/lc-prep/tree/main/0721-accounts-merge/) | Medium |
@@ -640,6 +642,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | ------- | ------- |
 | [0207-course-schedule](https://github.com/victorcodess/lc-prep/tree/main/0207-course-schedule/) | Medium |
 | [0210-course-schedule-ii](https://github.com/victorcodess/lc-prep/tree/main/0210-course-schedule-ii/) | Medium |
+| [0323-number-of-connected-components-in-an-undirected-graph](https://github.com/victorcodess/lc-prep/tree/main/0323-number-of-connected-components-in-an-undirected-graph/) | Medium |
 | [1192-critical-connections-in-a-network](https://github.com/victorcodess/lc-prep/tree/main/1192-critical-connections-in-a-network/) | Hard |
 | [1971-find-if-path-exists-in-graph](https://github.com/victorcodess/lc-prep/tree/main/1971-find-if-path-exists-in-graph/) | Easy |
 ## Biconnected Component
@@ -709,6 +712,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0200-number-of-islands](https://github.com/victorcodess/lc-prep/tree/main/0200-number-of-islands/) | Medium |
+| [0323-number-of-connected-components-in-an-undirected-graph](https://github.com/victorcodess/lc-prep/tree/main/0323-number-of-connected-components-in-an-undirected-graph/) | Medium |
 | [0721-accounts-merge](https://github.com/victorcodess/lc-prep/tree/main/0721-accounts-merge/) | Medium |
 | [1971-find-if-path-exists-in-graph](https://github.com/victorcodess/lc-prep/tree/main/1971-find-if-path-exists-in-graph/) | Easy |
 | [2812-find-the-safest-path-in-a-grid](https://github.com/victorcodess/lc-prep/tree/main/2812-find-the-safest-path-in-a-grid/) | Medium |
