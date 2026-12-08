@@ -10,31 +10,24 @@
  * @param {ListNode} l2
  * @return {ListNode}
  */
-var addTwoNumbers = function(l1, l2) { // Time: O(n + m), Space: O(max(n, m))
-    let carry = false;
+var addTwoNumbers = function(l1, l2) { // Time: O(n + m), Space: O(k)
+    const dummy = new ListNode(null);
+    let curr = dummy;
+    let carry = 0;
+    
+    while (l1 || l2 || carry) {
+        const v1 = l1 ? l1.val : 0;
+        const v2 = l2 ? l2.val : 0;
 
-    let n1 = l1;
-    let n2 = l2;
+        const sum = v1 + v2 + carry;
+        carry = Math.floor(sum / 10);
 
-    const dummyHead = new ListNode(null);
-    let root = dummyHead;
+        curr.next = new ListNode(sum % 10);
+        curr = curr.next;
 
-    while (n1 || n2 || carry) {
-        const v1 = n1 ? n1.val : 0;
-        const v2 = n2 ? n2.val : 0;
-
-        const sum = v1 + v2 + Number(carry);
-
-        const value = sum % 10;
-
-        carry = Boolean(Math.floor(sum / 10));
-
-        root.next = new ListNode(value);
-        root = root.next;
-
-        if (n1) n1 = n1.next;
-        if (n2) n2 = n2.next;
+        if (l1) l1 = l1.next;
+        if (l2) l2 = l2.next;
     }
 
-    return dummyHead.next;
+    return dummy.next;
 };
