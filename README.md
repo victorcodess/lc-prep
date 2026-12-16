@@ -88,6 +88,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1886-determine-whether-matrix-can-be-obtained-by-rotation](https://github.com/victorcodess/lc-prep/tree/main/1886-determine-whether-matrix-can-be-obtained-by-rotation/) | Easy |
 | [1929-concatenation-of-array](https://github.com/victorcodess/lc-prep/tree/main/1929-concatenation-of-array/) | Easy |
 | [2187-minimum-time-to-complete-trips](https://github.com/victorcodess/lc-prep/tree/main/2187-minimum-time-to-complete-trips/) | Medium |
+| [2256-minimum-average-difference](https://github.com/victorcodess/lc-prep/tree/main/2256-minimum-average-difference/) | Medium |
 | [2271-maximum-white-tiles-covered-by-a-carpet](https://github.com/victorcodess/lc-prep/tree/main/2271-maximum-white-tiles-covered-by-a-carpet/) | Medium |
 | [2333-minimum-sum-of-squared-difference](https://github.com/victorcodess/lc-prep/tree/main/2333-minimum-sum-of-squared-difference/) | Medium |
 | [2812-find-the-safest-path-in-a-grid](https://github.com/victorcodess/lc-prep/tree/main/2812-find-the-safest-path-in-a-grid/) | Medium |
@@ -201,6 +202,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1004-max-consecutive-ones-iii](https://github.com/victorcodess/lc-prep/tree/main/1004-max-consecutive-ones-iii/) | Medium |
 | [1524-number-of-sub-arrays-with-odd-sum](https://github.com/victorcodess/lc-prep/tree/main/1524-number-of-sub-arrays-with-odd-sum/) | Medium |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/victorcodess/lc-prep/tree/main/1658-minimum-operations-to-reduce-x-to-zero/) | Medium |
+| [2256-minimum-average-difference](https://github.com/victorcodess/lc-prep/tree/main/2256-minimum-average-difference/) | Medium |
 | [2271-maximum-white-tiles-covered-by-a-carpet](https://github.com/victorcodess/lc-prep/tree/main/2271-maximum-white-tiles-covered-by-a-carpet/) | Medium |
 | [3413-maximum-coins-from-k-consecutive-bags](https://github.com/victorcodess/lc-prep/tree/main/3413-maximum-coins-from-k-consecutive-bags/) | Medium |
 ## Binary Search
